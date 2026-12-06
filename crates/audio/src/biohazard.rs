@@ -602,7 +602,7 @@ impl Biohazard {
                     v.current_pitch = (v.current_pitch - glide_step * 12.0).max(v.target_pitch);
                 }
 
-                let mut any_alive = false;
+                                let mut any_alive = false;
                 for k in 0..6 {
                     match v.op_stage[k] {
                         EnvStage::Attack => {
@@ -611,22 +611,25 @@ impl Biohazard {
                                 v.op_env[k] = 1.0;
                                 v.op_stage[k] = EnvStage::Decay;
                             }
+                            any_alive = true;
                         }
                         EnvStage::Decay => {
                             v.op_env[k] = (v.op_env[k] - op_dec[k] * 0.5).max(0.35);
+                            any_alive = true;
                         }
                         EnvStage::Release => {
                             v.op_env[k] = (v.op_env[k] - op_rel[k]).max(0.0);
+                            if v.op_env[k] > 0.0001 {
+                                any_alive = true;
+                            }
                         }
-                    }
-                    if op_level[k] > 0.0001 && v.op_env[k] > 0.0001 {
-                        any_alive = true;
                     }
                 }
                 if !any_alive {
                     v.active = false;
                     continue;
                 }
+                
 
                 match v.flt_stage {
                     EnvStage::Attack => {
