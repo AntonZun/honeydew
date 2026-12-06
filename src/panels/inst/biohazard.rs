@@ -5,20 +5,22 @@ use crate::panels::build::*;
 pub fn panel() -> Option<Panel> {
     Some(Panel::new(vstack([
         tabs(0, "MAIN · OSC 1-3 · OSC 4-6 · FM MTX · FILTER · LFO/FX").h(Size::U(1.25)),
-        // Tab 0: MAIN (Preset selector + Master + Unison + Glide + Drive)
-        hstack([
-            knob(10100, "Preset").p(1).w(Size::Flex(1.3)),
-            knob(10200, "Volume").p(2),
-            knob(10300, "Pan").p(3),
-            knob(10400, "Drive").p(10),
-            knob(10500, "Unison").p(4),
-            knob(10600, "Detune").p(5),
-            knob(10700, "Spread").p(6),
-            v_slider(10800, "Glide").p(7),
-            toggle_right(10900, "Mono").p(8),
+        vstack([
+            hstack([
+                spinner(10100, "Preset").p(1).w(Size::Flex(2.5)),
+                toggle_right(10900, "Mono").p(8).w(Size::Flex(1.0)),
+            ]),
+            hstack([
+                knob(10200, "Volume").p(2),
+                knob(10300, "Pan").p(3),
+                knob(10400, "Drive").p(10),
+                knob(10500, "Unison").p(4),
+                knob(10600, "Detune").p(5),
+                knob(10700, "Spread").p(6),
+                knob(10800, "Glide").p(7),
+            ]),
         ])
         .show(Show::Tab(0)),
-        // Tab 1: OSC 1-3
         vstack([
             hstack([
                 knob(21100, "Op1 Wave").p(35),
@@ -49,7 +51,6 @@ pub fn panel() -> Option<Panel> {
             ]),
         ])
         .show(Show::Tab(1)),
-        // Tab 2: OSC 4-6
         vstack([
             hstack([
                 knob(31100, "Op4 Wave").p(56),
@@ -80,7 +81,6 @@ pub fn panel() -> Option<Panel> {
             ]),
         ])
         .show(Show::Tab(2)),
-        // Tab 3: FM MATRIX
         vstack([
             hstack([
                 knob(41100, "2 -> 1").p(77),
@@ -100,31 +100,37 @@ pub fn panel() -> Option<Panel> {
             ]),
         ])
         .show(Show::Tab(3)),
-        // Tab 4: FILTER & ENV
-        hstack([
-            knob(51000, "Filter Mode").p(11),
-            v_slider(52000, "Cutoff").p(12),
-            v_slider(53000, "Resonance").p(13),
-            v_slider(54000, "Env Amt").p(14),
-            v_slider(55000, "Kbd Trk").p(15),
-            v_slider(56000, "Attack").p(17),
-            v_slider(57000, "Decay").p(18),
-            v_slider(58000, "Sustain").p(19),
-            v_slider(59000, "Release").p(20),
+        vstack([
+            hstack([
+                knob(51000, "Filter Mode").p(11),
+                knob(52000, "Cutoff").p(12),
+                knob(53000, "Resonance").p(13),
+                knob(54000, "Env Amt").p(14),
+                knob(55000, "Kbd Trk").p(15),
+            ]),
+            hstack([
+                v_slider(56000, "Attack").p(17),
+                v_slider(57000, "Decay").p(18),
+                v_slider(58000, "Sustain").p(19),
+                v_slider(59000, "Release").p(20),
+            ]),
         ])
         .show(Show::Tab(4)),
-        // Tab 5: LFO & FX
-        hstack([
-            knob(61000, "LFO1 Rate").p(22),
-            knob(62000, "LFO1 Amt").p(23),
-            knob(63000, "LFO1 Dest").p(24),
-            knob(64000, "LFO2 Rate").p(26),
-            knob(65000, "LFO2 Amt").p(27),
-            knob(66000, "Chorus Mix").p(29),
-            knob(67000, "Delay Time").p(31),
-            v_slider(68000, "Delay Fdbk").p(32),
-            knob(69000, "Delay Mix").p(34),
+        vstack([
+            hstack([
+                knob(61000, "LFO1 Rate").p(22),
+                knob(62000, "LFO1 Amt").p(23),
+                knob(63000, "LFO1 Dest").p(24),
+                knob(64000, "LFO2 Rate").p(26),
+                knob(65000, "LFO2 Amt").p(27),
+            ]),
+            hstack([
+                knob(66000, "Chorus Mix").p(29),
+                knob(67000, "Delay Time").p(31),
+                knob(68000, "Delay Fdbk").p(32),
+                knob(69000, "Delay Mix").p(34),
+            ]),
         ])
         .show(Show::Tab(5)),
     ])))
-            }
+}
