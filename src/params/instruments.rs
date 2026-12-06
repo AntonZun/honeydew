@@ -1129,7 +1129,8 @@ pub static MODULES: &[ModuleSpec] = &[
 ];
 const BIOHAZARD: &[P] = &[
     P::ENABLE,
-    P::plain("Preset", 0.0),
+        P::menu("Preset", 0.0, biohazard::PRESET_NAMES),
+    
     P::plain("Volume", 0.75),
     P::plain("Pan", 0.5),
     P::plain("Unison", 0.0),
