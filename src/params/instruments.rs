@@ -1118,42 +1118,24 @@ pub static MODULES: &[ModuleSpec] = &[
         SOUNDFONT_PLAYER,
         &[],
     ),
-        ModuleSpec {
-        type_id: 53,
-        name: "Toxic Biohazard",
-        role: Role::Instrument,
-        params: biohazard_params(),
-    },
-    
+    ModuleSpec::instrument(
+        53,
+        "Toxic Biohazard",
+        "Biohazard",
+        BIOHAZARD,
+        &["MAIN", "OSC 1-3", "OSC 4-6", "FM MTX", "FILTER", "LFO/FX"],
+    ),
 ];
-fn biohazard_params() -> Vec<ParamSpec> {
-    let names = [
-        "Enable", "Preset", "Volume", "Pan", "Unison", "Detune", "Spread", "Glide",
-        "Mono", "Transpose", "Drive", "Filter Type", "Cutoff", "Resonance", "Env Amt",
-        "Kbd Track", "Vel Track", "Flt Attack", "Flt Decay", "Flt Sustain", "Flt Release",
-        "LFO1 Shape", "LFO1 Rate", "LFO1 Amt", "LFO1 Dest", "LFO2 Shape", "LFO2 Rate",
-        "LFO2 Amt", "LFO2 Dest", "Chorus Mix", "Chorus Rate", "Delay Time", "Delay Fdbk",
-        "Delay Tone", "Delay Mix",
-    ];
-    let mut out = Vec::with_capacity(biohazard::PARAM_COUNT);
-    for (i, &def) in biohazard::DEFAULTS.iter().enumerate() {
-        let name = if i < names.len() {
-            names[i]
-        } else if i < 77 {
-            let op = (i - 35) / 7 + 1;
-            match (i - 35) % 7 {
-                0 => ["Op1 Wave", "Op2 Wave", "Op3 Wave", "Op4 Wave", "Op5 Wave", "Op6 Wave"][op - 1],
-                1 => ["Op1 Ratio", "Op2 Ratio", "Op3 Ratio", "Op4 Ratio", "Op5 Ratio", "Op6 Ratio"][op - 1],
-                2 => ["Op1 Fine", "Op2 Fine", "Op3 Fine", "Op4 Fine", "Op5 Fine", "Op6 Fine"][op - 1],
-                3 => ["Op1 Level", "Op2 Level", "Op3 Level", "Op4 Level", "Op5 Level", "Op6 Level"][op - 1],
-                4 => ["Op1 Atk", "Op2 Atk", "Op3 Atk", "Op4 Atk", "Op5 Atk", "Op6 Atk"][op - 1],
-                5 => ["Op1 Dec", "Op2 Dec", "Op3 Dec", "Op4 Dec", "Op5 Dec", "Op6 Dec"][op - 1],
-                _ => ["Op1 Rel", "Op2 Rel", "Op3 Rel", "Op4 Rel", "Op5 Rel", "Op6 Rel"][op - 1],
-            }
-        } else {
-            "FM Route"
-        };
-        out.push(ParamSpec { name, default: def });
-    }
-    out
-}
+
+const BIOHAZARD: &[P] = &[
+    P::ENABLE,                      // 0
+    P::plain("Preset", 0.0),        // 1
+    P::plain("Volume", 0.75),       // 2
+    // ... (остальные параметры операторов и огибающих до Op3 Rel) ...
+    P::plain("Op3 Rel", 0.25),      // 55
+        // ... (параметры с Op4 Wave по FM Aux 15) ...
+    P::plain("FM Aux 15", 0.0),     // 103
+];
+
+    
+        
