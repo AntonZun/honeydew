@@ -1,4 +1,6 @@
 pub mod analysis;
+pub mod biohazard;
+
 pub mod automation;
 mod biquad;
 pub mod builtin_drums;
