@@ -665,7 +665,76 @@ impl Biohazard {
                     op_out[5] = eval_wave(op_wave[5], ph6, &mut self.rng) * v.op_env[5];
                     v.phases[5][u] = (v.phases[5][u] + inc6).fract();
 
-                    let inc5 = f64::from(u_freq * op_ratio[4] / sr);
+                    let inc5 = f64::from(u_freq * op_ratio[4] / sr);                    let ph5 = (v.phases[4][u] + f64::from(op_out[5] * fm_6_5 * mod_fm)).fract();
+                    op_out[4] = eval_wave(op_wave[4], ph5, &mut self.rng) * v.op_env[4];
+                    v.phases[4][u] = (v.phases[4][u] + inc5).fract();
+
+                    let inc4 = f64::from(u_freq * op_ratio[3] / sr);
+                    let ph4 = (v.phases[3][u] + f64::from(op_out[4] * fm_5_4 * mod_fm)).fract();
+                    op_out[3] = eval_wave(op_wave[3], ph4, &mut self.rng) * v.op_env[3];
+                    v.phases[3][u] = (v.phases[3][u] + inc4).fract();
+
+                    let inc3 = f64::from(u_freq * op_ratio[2] / sr);
+                    let ph3 = (v.phases[2][u] + f64::from(op_out[3] * fm_4_3 * mod_fm)).fract();
+                    op_out[2] = eval_wave(op_wave[2], ph3, &mut self.rng) * v.op_env[2];
+                    v.phases[2][u] = (v.phases[2][u] + inc3).fract();
+
+                    let inc2 = f64::from(u_freq * op_ratio[1] / sr);
+                    let mod2 = (op_out[2] * fm_3_2 + v.op_last[1] * fm_2_2) * mod_fm;
+                    let ph2 = (v.phases[1][u] + f64::from(mod2)).fract();
+                    op_out[1] = eval_wave(op_wave[1], ph2, &mut self.rng) * v.op_env[1];
+                    v.phases[1][u] = (v.phases[1][u] + inc2).fract();
+
+                    let inc1 = f64::from(u_freq * op_ratio[0] / sr);
+                    let mod1 = (op_out[1] * fm_2_1
+                        + op_out[2] * fm_3_1
+                        + op_out[3] * fm_4_1
+                        + op_out[4] * fm_5_1
+                        + op_out[5] * fm_6_1
+                        + v.op_last[0] * fm_1_1)
+                        * mod_fm;
+                    let ph1 = (v.phases[0][u] + f64::from(mod1)).fract();
+                    op_out[0] = eval_wave(op_wave[0], ph1, &mut self.rng) * v.op_env[0];
+                    v.phases[0][u] = (v.phases[0][u] + inc1).fract();
+
+                    if u == 0 {
+                        v.op_last = op_out;
+                    }
+
+                    let mut carrier_sum = 0.0;
+                    for k in 0..6 {
+                        carrier_sum += op_out[k] * op_level[k];
+                    }
+
+                    let pan_u = (0.5 + u_pos * spread * 0.45).clamp(0.0, 1.0);
+                    voice_l += carrier_sum * (1.0 - pan_u).sqrt();
+                    voice_r += carrier_sum * pan_u.sqrt();
+                }
+
+                voice_l *= uni_norm * v.velocity;
+                voice_r *= uni_norm * v.velocity;
+
+                let cut_norm = (base_cutoff
+                    + v.flt_env * flt_env_amt * 0.65
+                    + ((v.current_pitch - 60.0) / 60.0) * flt_kbd * 0.5
+                    + v.velocity * flt_vel * 0.3
+                    + mod_cutoff)
+                    .clamp(0.02, 0.99);
+                let fc = 25.0 * (800.0f32).powf(cut_norm);
+                let f = (2.0 * (std::f32::consts::PI * fc / sr).sin()).clamp(0.001, 0.95);
+                let q = (1.0 - reso).max(0.08);
+
+                let (fl, fr) = (
+                    svf_step(&mut v.svf[0], voice_l, f, q, flt_type),
+                    svf_step(&mut v.svf[1], voice_r, f, q, flt_type),
+                );
+
+                let vp_l = (2.0 - 2.0 * v.pan).min(1.0);
+                let vp_r = (2.0 * v.pan).min(1.0);
+                sum_l += fl * vp_l;
+                sum_r += fr * vp_r;
+                        }
+            
                               if self.params[10] > 0.005 {
                 sum_l = (sum_l * drive).tanh() * drive_norm;
                 sum_r = (sum_r * drive).tanh() * drive_norm;
