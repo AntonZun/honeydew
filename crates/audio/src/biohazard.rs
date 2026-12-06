@@ -20,6 +20,7 @@ pub const PRESET_NAMES: &[&str] = &[
     "BAS Acid 303 FM",
     "BAS Sub Deep Core",
     "LD Almost Lead",
+    "LD Amber Lead" ,
     "LD ETN Lead",
     "LD Virus Saw FM",
     "LD Screamer Sync",
@@ -274,7 +275,7 @@ impl Biohazard {
                 p[36] = 0.0;
                 p[77] = 0.22;
             }
-            10..=14 => {
+            10..=15 => {
                 let k = idx - 10;
                 p[4] = 0.72;
                 p[5] = 0.34 + 0.04 * k as f32;
@@ -297,7 +298,7 @@ impl Biohazard {
                     p[18] = 0.24;
                 }
             }
-            15..=17 => {
+            16..=18 => {
                 let k = idx - 15;
                 p[4] = 0.85;
                 p[5] = 0.42;
@@ -317,7 +318,7 @@ impl Biohazard {
                 p[77] = 0.45;
                 p[80] = 0.35;
             }
-            18..=23 => {
+            19..=24 => {
                 let k = idx - 18;
                 p[4] = 0.9;
                 p[5] = 0.55;
@@ -341,7 +342,7 @@ impl Biohazard {
                 p[79] = 0.55;
                 p[81] = 0.62;
             }
-            24..=26 => {
+            25..=27 => {
                 let k = idx - 24;
                 p[12] = 0.82;
                 p[29] = 0.32;
