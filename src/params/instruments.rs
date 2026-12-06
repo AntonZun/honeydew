@@ -12,6 +12,8 @@ use super::display::{count_index, half_up_index, trunc_index, trunc64_index};
 use super::effects::{AMOUNT_TRUNC, BIPOLAR_PERCENT, DB_12, OFF_ON, PERCENT_TIGHT};
 use super::{At, Display, Fmt, ModuleSpec, ParamKind, ParamSpec as P, Sign, TextCx};
 use honeydew_audio::minisynth::transpose_steps;
+use honeydew_audio::biohazard;
+
 use honeydew_audio::three_osc::arp::chord_value;
 use honeydew_audio::voice::{lfo_attack_increment, lfo_rate_hz};
 use honeydew_audio::{dw_sampler, gmsynth, slicer, supersaw, three_osc};
@@ -1116,4 +1118,11 @@ pub static MODULES: &[ModuleSpec] = &[
         SOUNDFONT_PLAYER,
         &[],
     ),
+        ModuleSpec {
+        type_id: 53,
+        name: "Toxic Biohazard",
+        role: Role::Instrument,
+        params: biohazard_params(),
+    },
+    
 ];
